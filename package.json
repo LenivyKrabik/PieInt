@@ -1,0 +1,20 @@
+{
+  "name": "pieint",
+  "version": "1.0.0",
+  "description": "Web based paint clone",
+  "homepage": "https://github.com/LenivyKrabik/PieInt#readme",
+  "bugs": {
+    "url": "https://github.com/LenivyKrabik/PieInt/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LenivyKrabik/PieInt.git"
+  },
+  "license": "MIT",
+  "author": "Lenivy_krabik",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
