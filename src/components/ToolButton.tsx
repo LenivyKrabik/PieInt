@@ -1,5 +1,5 @@
 import { Component, ReactNode } from "react";
-import { Instrument, InstrumentId } from "../models/Instrument.ts";
+import { Instrument, InstrumentId } from "../modules/Instrument.ts";
 import { InstrumentIcon } from "./InstrumentIcon.tsx";
 
 interface ToolButtonProps {

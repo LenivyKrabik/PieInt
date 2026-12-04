@@ -1,11 +1,11 @@
 .workspace {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   width: 100vw;
   height: 100vh;
-  padding: 16px;
-  gap: 20px;
+  padding: 0;
+  gap: 0;
   background:
     radial-gradient(circle at 18% 22%, rgba(76, 130, 255, 0.1), transparent 42%),
     radial-gradient(circle at 82% 78%, rgba(139, 92, 246, 0.08), transparent 45%),
@@ -14,11 +14,12 @@
   background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
 }
 
-/* Left Photoshop-like vertical instrument dock */
+/* Left docked rectangular instrument bar */
 .tool-dock {
   position: relative;
   display: flex;
   align-items: stretch;
+  height: 100%;
   z-index: 10;
 }
 
@@ -27,130 +28,97 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 10px 8px 12px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(44, 46, 56, 0.92) 0%, rgba(31, 33, 40, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow:
-    0 20px 45px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px);
+  align-items: stretch;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, #252730 0%, #1d1f26 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.25);
 }
 
 .tool-details-panel {
   position: absolute;
   top: 0;
-  left: calc(100% + 12px);
+  left: 100%;
   z-index: 9;
   width: 220px;
-  min-height: 160px;
   height: 100%;
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(44, 46, 56, 0.92) 0%, rgba(31, 33, 40, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow:
-    0 20px 45px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px);
-  transform-origin: left center;
-  animation: details-panel-pop 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 0;
+  background: linear-gradient(180deg, #21232b 0%, #1a1c22 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.35);
+  animation: details-panel-slide 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes details-panel-pop {
+@keyframes details-panel-slide {
   from {
     opacity: 0;
-    transform: translateX(-8px) scale(0.97);
+    transform: translateX(-8px);
   }
+
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(0);
   }
-}
-
-.tool-panel-grip {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 2px 0 10px;
-  opacity: 0.35;
-}
-
-.tool-panel-grip span {
-  display: block;
-  width: 18px;
-  height: 2px;
-  border-radius: 999px;
-  background: #d2d6e4;
 }
 
 .tool-panel-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  align-items: stretch;
+  gap: 0;
 }
 
 .tool-panel-item {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.tool-panel-divider {
-  width: 28px;
-  height: 1px;
-  margin-top: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  align-items: stretch;
 }
 
 .tool-button {
   position: relative;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid transparent;
-  border-radius: 12px;
+  width: 52px;
+  height: 48px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 0;
   background: transparent;
-  color: #aeb5c7;
+  color: #9fa7ba;
   cursor: pointer;
   outline: none;
   transition:
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    box-shadow 200ms ease;
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 180ms ease;
 }
 
 .tool-button::before {
   content: "";
   position: absolute;
-  left: -9px;
-  top: 50%;
+  left: 0;
+  top: 0;
+  bottom: 0;
   width: 3px;
-  height: 0;
-  border-radius: 0 4px 4px 0;
   background: linear-gradient(180deg, #60a5fa, #818cf8);
-  transform: translateY(-50%);
   opacity: 0;
-  transition: height 180ms ease, opacity 180ms ease;
+  transition: opacity 150ms ease;
 }
 
-/* Floating CSS tooltip to the right of the left panel */
+/* Floating CSS tooltip to the right of the button */
 .tool-button::after {
   content: attr(data-tooltip);
   position: absolute;
-  left: calc(100% + 14px);
+  left: calc(100% + 10px);
   top: 50%;
-  transform: translateY(-50%) translateX(-6px);
-  padding: 6px 10px;
-  border-radius: 8px;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 5px 10px;
+  border-radius: 4px;
   background: rgba(20, 21, 27, 0.96);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
   color: #f3f5fa;
   font-size: 12px;
   font-weight: 500;
@@ -158,14 +126,12 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 140ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tool-button:hover {
   color: #f4f6fb;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.1);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .tool-button:hover::after,
@@ -175,25 +141,24 @@
 }
 
 .tool-button:focus-visible {
-  border-color: rgba(96, 165, 250, 0.65);
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+  box-shadow: inset 0 0 0 2px rgba(96, 165, 250, 0.65);
 }
 
 .tool-button:active {
-  transform: scale(0.93);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.tool-button:active .instrument-icon {
+  transform: scale(0.92);
 }
 
 .tool-button.is-active {
   color: #ffffff;
-  background: linear-gradient(145deg, rgba(79, 134, 247, 0.28), rgba(111, 92, 246, 0.22));
-  border-color: rgba(116, 162, 255, 0.52);
-  box-shadow:
-    0 6px 18px rgba(68, 118, 246, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  background: linear-gradient(90deg, rgba(79, 134, 247, 0.22) 0%, rgba(79, 134, 247, 0.08) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .tool-button.is-active::before {
-  height: 22px;
   opacity: 1;
 }
 
@@ -201,6 +166,7 @@
   display: inline-flex;
   width: 20px;
   height: 20px;
+  transition: transform 120ms ease;
 }
 
 .instrument-icon svg {
@@ -211,17 +177,47 @@
 /* Central canvas stage */
 .canvas-stage {
   flex: 1;
+  min-width: 0;
+  min-height: 0;
   height: 100%;
-  display: grid;
-  place-items: center;
-  padding: 20px;
+  overflow: auto;
+  display: flex;
+  padding: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.canvas-stage::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.canvas-stage::-webkit-scrollbar-track {
+  background: rgba(16, 17, 22, 0.45);
+}
+
+.canvas-stage::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.canvas-stage::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.canvas-stage::-webkit-scrollbar-corner {
+  background: rgba(16, 17, 22, 0.45);
 }
 
 .canvas-frame {
   position: relative;
   display: flex;
-  max-width: 100%;
-  max-height: 100%;
+  flex-shrink: 0;
+  margin: auto;
   padding: 1px;
   border-radius: 6px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
@@ -232,11 +228,62 @@
 
 .editor-canvas {
   display: block;
-  width: 100%;
-  max-width: 960px;
-  max-height: calc(100vh - 72px);
-  aspect-ratio: 3 / 2;
   border-radius: 5px;
   background: #ffffff;
+  cursor: crosshair;
+  touch-action: none;
 }
 
+/* Blocking load screen overlay */
+.load-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 22, 30, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.load-overlay-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 34px;
+  background: linear-gradient(180deg, rgba(39, 41, 50, 0.96) 0%, rgba(28, 30, 37, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.load-overlay-text {
+  color: #e6e9f2;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.load-overlay-button {
+  padding: 10px 22px;
+  border: 1px solid rgba(116, 162, 255, 0.55);
+  background: linear-gradient(180deg, rgba(79, 134, 247, 0.32) 0%, rgba(79, 134, 247, 0.2) 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.load-overlay-button:hover {
+  background: linear-gradient(180deg, rgba(79, 134, 247, 0.46) 0%, rgba(79, 134, 247, 0.3) 100%);
+  border-color: rgba(140, 180, 255, 0.78);
+}
+
+.load-overlay-button:active {
+  transform: scale(0.97);
+}
+
+.load-overlay-button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+}

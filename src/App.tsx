@@ -1,23 +1,30 @@
-import { Component, ReactNode } from "react";
+import { Component, ReactNode, createRef, RefObject } from "react";
 import { CanvasStage } from "./components/CanvasStage.tsx";
+import { LoadPictureOverlay } from "./components/LoadPictureOverlay.tsx";
 import { ToolDetailsPanel } from "./components/ToolDetailsPanel.tsx";
 import { ToolPanel } from "./components/ToolPanel.tsx";
-import { Instrument, InstrumentCatalog, InstrumentId } from "./models/Instrument.ts";
+import { Instrument, InstrumentId } from "./modules/Instrument.ts";
+import { InstrumentCatalog } from "./modules/InstrumentCatalog.ts";
+import { PictureFileManager } from "./modules/PictureFileManager.ts";
 import "./styles/App.css";
 
 interface AppState {
   activeInstrumentId: InstrumentId;
   isDetailsPanelOpen: boolean;
+  isLoadOverlayOpen: boolean;
 }
 
 export class App extends Component<Record<string, never>, AppState> {
   private readonly instruments: ReadonlyArray<Instrument> = InstrumentCatalog.getAll();
+  private readonly fileManager: PictureFileManager = new PictureFileManager();
+  private readonly canvasRef: RefObject<CanvasStage | null> = createRef();
 
   constructor(props: Record<string, never>) {
     super(props);
     this.state = {
       activeInstrumentId: this.instruments[0].id,
       isDetailsPanelOpen: false,
+      isLoadOverlayOpen: true,
     };
   }
 
@@ -43,6 +50,19 @@ export class App extends Component<Record<string, never>, AppState> {
     });
   };
 
+  private handleLoadPicture = async (): Promise<void> => {
+    try {
+      const image = await this.fileManager.load();
+      if (!image) return;
+
+      this.canvasRef.current?.putImage(image);
+      image.close();
+      this.setState({ isLoadOverlayOpen: false });
+    } catch (error) {
+      console.error("Failed to load picture:", error);
+    }
+  };
+
   public render(): ReactNode {
     const activeInstrument = InstrumentCatalog.findById(this.state.activeInstrumentId);
 
@@ -57,9 +77,9 @@ export class App extends Component<Record<string, never>, AppState> {
           {this.state.isDetailsPanelOpen &&
             <ToolDetailsPanel instrument={activeInstrument} />
           }
-
         </div>
-        <CanvasStage />
+        <CanvasStage ref={this.canvasRef} activeInstrument={activeInstrument} />
+        {this.state.isLoadOverlayOpen &&<LoadPictureOverlay onLoadClick={this.handleLoadPicture} />}
       </div>
     );
   }

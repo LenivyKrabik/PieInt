@@ -1,35 +1,9 @@
-export type InstrumentId =
-  | "brush"
-  | "eraser"
-  | "selection"
-  | "bucket"
-  | "shape"
-  | "pipette"
-  | "palette";
-
-export type InstrumentGroup = "tool" | "color";
-
-export interface InstrumentConfig {
-  id: InstrumentId;
-  label: string;
-  hasDetailsPanel?: boolean;
-}
-
-export class Instrument {
-  public readonly id: InstrumentId;
-  public readonly label: string;
-  public readonly hasDetailsPanel: boolean;
-
-  constructor(config: InstrumentConfig) {
-    this.id = config.id;
-    this.label = config.label;
-    this.hasDetailsPanel = config.hasDetailsPanel ?? false;
-  }
-}
+import { Instrument, InstrumentId } from "./Instrument.tsx";
+import { BrushTool } from "./tools/BrushTool.tsx";
 
 export class InstrumentCatalog {
   private static readonly DEFAULT_INSTRUMENTS: ReadonlyArray<Instrument> = [
-    new Instrument({ id: "brush", label: "Brush", hasDetailsPanel: true }),
+    new BrushTool(),
     new Instrument({ id: "eraser", label: "Eraser" }),
     new Instrument({ id: "selection", label: "Selection tool" }),
     new Instrument({ id: "bucket", label: "Bucket" }),
@@ -46,3 +20,4 @@ export class InstrumentCatalog {
     return InstrumentCatalog.DEFAULT_INSTRUMENTS.find((instrument) => instrument.id === id);
   }
 }
+

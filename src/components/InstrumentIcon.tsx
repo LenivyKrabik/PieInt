@@ -1,5 +1,5 @@
 import { Component, ReactNode } from "react";
-import { InstrumentId } from "../models/Instrument.ts";
+import { InstrumentId } from "../modules/Instrument.ts";
 
 interface InstrumentIconProps {
   id: InstrumentId;

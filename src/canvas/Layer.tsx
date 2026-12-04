@@ -1,4 +1,4 @@
-import { Component, createRef, ReactNode, RefObject } from "react";
+import { Component, createRef, PointerEventHandler, ReactNode, RefObject } from "react";
 
 export interface Point {
   x: number;
@@ -29,6 +29,10 @@ export interface LayerProps {
   width?: number;
   height?: number;
   className?: string;
+  onPointerDown?: PointerEventHandler<HTMLCanvasElement>;
+  onPointerMove?: PointerEventHandler<HTMLCanvasElement>;
+  onPointerUp?: PointerEventHandler<HTMLCanvasElement>;
+  onPointerCancel?: PointerEventHandler<HTMLCanvasElement>;
 }
 
 export class Layer extends Component<LayerProps> {
@@ -42,14 +46,10 @@ export class Layer extends Component<LayerProps> {
 
   public componentDidMount(): void {
     const canvas = this.canvasRef.current;
-    if (!canvas) {
-      return;
-    }
+    if (!canvas) return;
 
     const context = canvas.getContext("2d");
-    if (!context) {
-      throw new Error("Failed to acquire 2D rendering context from canvas.");
-    }
+    if (!context) throw new Error("Failed to acquire 2D rendering context from canvas.");
 
     this.ctx = context;
     this.ctx.lineCap = "round";
@@ -66,6 +66,10 @@ export class Layer extends Component<LayerProps> {
         className={"editor-canvas"}
         width={width}
         height={height}
+        onPointerDown={this.props.onPointerDown}
+        onPointerMove={this.props.onPointerMove}
+        onPointerUp={this.props.onPointerUp}
+        onPointerCancel={this.props.onPointerCancel}
       />
     );
   }
@@ -210,6 +214,10 @@ export class Layer extends Component<LayerProps> {
     this.getContext().putImageData(imageData, x, y);
   }
 
+  public putImage(image: CanvasImageSource, x: number = 0, y: number = 0) {
+    this.getContext().drawImage(image, x, y);
+  }
+
   /** Captures a full-canvas pixel snapshot. */
   public getSnapshot(): ImageData {
     return this.getRegion(0, 0, this.width, this.height);
@@ -218,6 +226,12 @@ export class Layer extends Component<LayerProps> {
   /** Load a previously captured full-canvas snapshot. */
   public loadSnapshot(snapshot: ImageData): void {
     this.putRegion(snapshot, 0, 0);
+  }
+
+  public setSize(width: number = this.width, height: number = this.height): void {
+    if (!this.canvasRef.current) throw new Error("Canvas wasn't initialized yet. Can't change size");
+    this.canvasRef.current.width = width;
+    this.canvasRef.current.height = height;
   }
 
 
