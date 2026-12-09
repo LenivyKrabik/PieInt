@@ -166,6 +166,30 @@ export class Layer extends Component<LayerProps> {
     });
   }
 
+  /** Draws a rectangle supporting stroke, fill, or both. */
+  public drawRect(x: number, y: number, width: number, height: number, style: ShapeStyle): void {
+    this.withSavedState((ctx) => {
+      this.applyOpacity(ctx, style.opacity);
+      ctx.beginPath();
+      ctx.rect(x, y, width, height);
+      this.paintPath(ctx, style);
+    });
+  }
+
+  /** Draws an ellipse supporting stroke, fill, or both. */
+  public drawEllipse(center: Point, radiusX: number, radiusY: number, style: ShapeStyle): void {
+    const rx = Math.abs(radiusX);
+    const ry = Math.abs(radiusY);
+    if (rx === 0 && ry === 0) return;
+
+    this.withSavedState((ctx) => {
+      this.applyOpacity(ctx, style.opacity);
+      ctx.beginPath();
+      ctx.ellipse(center.x, center.y, rx, ry, 0, 0, Math.PI * 2);
+      this.paintPath(ctx, style);
+    });
+  }
+
   /** Erases a circular area to transparency at the given point. */
   public erasePoint(point: Point, style: StrokeStyle): void {
     this.withSavedState((ctx) => {
@@ -257,6 +281,19 @@ export class Layer extends Component<LayerProps> {
 
 
   //------------Helper functions------------
+  private paintPath(ctx: CanvasRenderingContext2D, style: ShapeStyle): void {
+    if (style.fillColor) {
+      ctx.fillStyle = style.fillColor;
+      ctx.fill();
+    }
+
+    if (style.strokeColor) {
+      ctx.strokeStyle = style.strokeColor;
+      ctx.lineWidth = style.lineWidth ?? 1;
+      ctx.stroke();
+    }
+  }
+
   private applyOpacity(ctx: CanvasRenderingContext2D, opacity?: number): void {
     if (opacity !== undefined) {
       ctx.globalAlpha = Math.max(0, Math.min(1, opacity));

@@ -4,6 +4,7 @@ import { BrushTool } from "./tools/BrushTool.tsx";
 import { ColorPaletteTool } from "./tools/ColorPaletteTool.tsx";
 import { EraserTool } from "./tools/EraserTool.tsx";
 import { PipetteTool } from "./tools/Pipette.ts";
+import { ShapeTool } from "./tools/ShapeTool.tsx";
 
 export class InstrumentCatalog {
     private static readonly COLOR_INSTRUMENTS: ReadonlyArray<ColorInstrument> = [
@@ -15,7 +16,7 @@ export class InstrumentCatalog {
         new EraserTool(),
         new Instrument({ id: "selection", label: "Selection tool" }),
         new Instrument({ id: "bucket", label: "Bucket" }),
-        new Instrument({ id: "shape", label: "Shape tool" }),
+        new ShapeTool(),
         ...this.COLOR_INSTRUMENTS,
     ];
 
