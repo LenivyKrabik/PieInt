@@ -5,7 +5,6 @@ import { EllipseShape, LineShape, RectangleShape, Shape } from "./Shape.ts";
 import { ShapeToolPanel } from "./ShapeToolPanel.tsx";
 
 export class ShapeTool extends Instrument {
-    private static readonly DEFAULT_LINE_WIDTH = 3;
     private static readonly SHAPES: ReadonlyArray<Shape> = [
         LineShape,
         RectangleShape,
@@ -16,6 +15,9 @@ export class ShapeTool extends Instrument {
     private startPoint: Point | null = null;
     private baseSnapshot: ImageData | null = null;
 
+    private lineWidth: number = 3;
+    private fill: boolean = false;
+
     constructor() {
         super({ id: "shape", label: "Shape tool", hasDetailsPanel: true });
     }
@@ -24,12 +26,24 @@ export class ShapeTool extends Instrument {
         this.selectedShape = shape;
     };
 
+    private handleWidthChange = (val: number): void => {
+        this.lineWidth = val;
+    }
+
+    private handleFillChange = (val: boolean): void => {
+        this.fill = val;
+    }
+
     public override renderSidePanel = (): ReactNode => {
         return (
             <ShapeToolPanel
                 shapes={ShapeTool.SHAPES}
                 selectedShape={this.selectedShape}
                 onSelectShape={this.handleSelectShape}
+                width={this.lineWidth}
+                onWidthChange={this.handleWidthChange}
+                fill={this.fill}
+                onFillChange={this.handleFillChange}
             />
         );
     };
@@ -45,7 +59,7 @@ export class ShapeTool extends Instrument {
         if (!this.selectedShape || !this.startPoint || !this.baseSnapshot) return;
 
         context.layer.loadSnapshot(this.baseSnapshot);
-        this.selectedShape.draw(this.startPoint, point, context, ShapeTool.DEFAULT_LINE_WIDTH);
+        this.selectedShape.draw(this.startPoint, point, { color: context.color, lineWidth: this.lineWidth, fill: this.fill, layer: context.layer });
     }
 
     public override onPointerUp(_point: Point, _context: InstrumentContext): void {

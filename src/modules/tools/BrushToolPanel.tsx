@@ -1,4 +1,4 @@
-import { Component, createRef, PointerEventHandler, ReactNode, RefObject, ChangeEvent } from "react";
+import { Component, ReactNode, ChangeEvent } from "react";
 
 export interface BrushToolPanelProps {
     brushSize: number;
@@ -38,10 +38,11 @@ export class BrushToolPanel extends Component<BrushToolPanelProps, BrushToolPane
     public render(): ReactNode {
         return (
             <>
-                <input id="size" type="range" min="0" max="100" value={this.state.brushSize} onChange={this.handleSizeChange} />
                 <label htmlFor="size">Size</label>
-                <input id="opacity" type="range" min="0" max="100" value={this.state.brushOpacity} onChange={this.handleOpacityChange} />
+                <input className="slider" id="size" type="range" min="1" max="100" value={this.state.brushSize} onChange={this.handleSizeChange} />
                 <label htmlFor="opacity">Opacity</label>
+                <input className="slider" id="opacity" type="range" min="0" max="100" value={this.state.brushOpacity} onChange={this.handleOpacityChange} />
+
             </>
         )
     }

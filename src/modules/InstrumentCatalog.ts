@@ -3,7 +3,8 @@ import { ColorInstrument } from "./ColorInstrument.ts";
 import { BrushTool } from "./tools/BrushTool.tsx";
 import { ColorPaletteTool } from "./tools/ColorPaletteTool.tsx";
 import { EraserTool } from "./tools/EraserTool.tsx";
-import { PipetteTool } from "./tools/Pipette.ts";
+import { PipetteTool } from "./tools/Pipette.tsx";
+import { SaveTool } from "./tools/SaveTool.tsx";
 import { ShapeTool } from "./tools/ShapeTool.tsx";
 
 export class InstrumentCatalog {
@@ -14,10 +15,9 @@ export class InstrumentCatalog {
     private static readonly DEFAULT_INSTRUMENTS: ReadonlyArray<Instrument> = [
         new BrushTool(),
         new EraserTool(),
-        new Instrument({ id: "selection", label: "Selection tool" }),
-        new Instrument({ id: "bucket", label: "Bucket" }),
         new ShapeTool(),
         ...this.COLOR_INSTRUMENTS,
+        new SaveTool(),
     ];
 
     public static getAll(): ReadonlyArray<Instrument> {

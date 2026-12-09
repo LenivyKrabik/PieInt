@@ -6,8 +6,7 @@ import { ToolPanel } from "./components/ToolPanel.tsx";
 import { Instrument, InstrumentId } from "./modules/Instrument.tsx";
 import { InstrumentCatalog } from "./modules/InstrumentCatalog.ts";
 import { PictureFileManager } from "./modules/PictureFileManager.ts";
-import { ColorPaletteTool } from "./modules/tools/ColorPaletteTool.tsx";
-import { PipetteTool } from "./modules/tools/Pipette.ts"
+import { SaveTool } from "./modules/tools/SaveTool.tsx";
 import { ColorInstrument } from "./modules/ColorInstrument.ts";
 import "./styles/App.css";
 
@@ -23,8 +22,6 @@ export class App extends Component<Record<string, never>, AppState> {
     private readonly fileManager: PictureFileManager = new PictureFileManager();
     private readonly canvasRef: RefObject<CanvasStage | null> = createRef();
 
-    private paletteTool: ColorInstrument | undefined;
-    private pipetteTool: ColorInstrument | undefined;
     private colorInstruments: ReadonlyArray<ColorInstrument> = InstrumentCatalog.getColorInstruments();
 
     private readonly DEFAULT_COLOR = "#000000";
@@ -34,6 +31,9 @@ export class App extends Component<Record<string, never>, AppState> {
         for (let instrument of this.colorInstruments) {
             instrument.onColorChange = this.handleColorChange;
         }
+
+        const saveTool = InstrumentCatalog.findById("save");
+        if (saveTool instanceof SaveTool) saveTool.onSave = this.handleSavePicture;
 
         this.state = {
             activeInstrumentId: this.instruments[0].id,
@@ -76,6 +76,14 @@ export class App extends Component<Record<string, never>, AppState> {
                 isDetailsPanelOpen: isSameInstrument ? !prevState.isDetailsPanelOpen : true,
             };
         });
+    };
+
+    private handleSavePicture = (format: string): void => {
+        const layer = this.canvasRef.current?.getLayer();
+        if (!layer) return;
+
+        const snapshot = layer.getSnapshot();
+        this.fileManager.save(snapshot, format);
     };
 
     private handleLoadPicture = async (): Promise<void> => {

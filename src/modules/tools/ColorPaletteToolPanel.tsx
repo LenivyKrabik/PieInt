@@ -90,23 +90,27 @@ export class ColorPaletteToolPanel extends Component<ColorPaletteToolPanelProps,
 
         return (
             <>
-                <div style={{ width: 48, height: 48, backgroundColor: previewColor, border: "1px solid #fff" }} />
+                <div style={{ padding: 12 }}>
+                    <div className="show-color" style={{ backgroundColor: previewColor }} />
+                </div>
 
-                <input id="red" type="range" min="0" max="255" value={this.state.r} onChange={this.handleRedChange} />
                 <label htmlFor="red">Red</label>
-                <input id="green" type="range" min="0" max="255" value={this.state.g} onChange={this.handleGreenChange} />
+                <input id="red" type="range" min="0" max="255" value={this.state.r} onChange={this.handleRedChange} />
                 <label htmlFor="green">Green</label>
-                <input id="blue" type="range" min="0" max="255" value={this.state.b} onChange={this.handleBlueChange} />
+                <input id="green" type="range" min="0" max="255" value={this.state.g} onChange={this.handleGreenChange} />
                 <label htmlFor="blue">Blue</label>
+                <input id="blue" type="range" min="0" max="255" value={this.state.b} onChange={this.handleBlueChange} />
+
 
                 <div style={{ height: 16 }} />
 
-                <input id="hue" type="range" min="0" max="360" value={this.state.h} onChange={this.handleHueChange} />
                 <label htmlFor="hue">Hue</label>
-                <input id="saturation" type="range" min="0" max="100" value={this.state.s} onChange={this.handleSaturationChange} />
+                <input id="hue" type="range" min="0" max="360" value={this.state.h} onChange={this.handleHueChange} />
                 <label htmlFor="saturation">Saturation</label>
-                <input id="value" type="range" min="0" max="100" value={this.state.v} onChange={this.handleValueChange} />
+                <input id="saturation" type="range" min="0" max="100" value={this.state.s} onChange={this.handleSaturationChange} />
                 <label htmlFor="value">Value</label>
+                <input id="value" type="range" min="0" max="100" value={this.state.v} onChange={this.handleValueChange} />
+
             </>
         );
     }

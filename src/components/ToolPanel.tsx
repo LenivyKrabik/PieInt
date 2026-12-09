@@ -15,7 +15,7 @@ export class ToolPanel extends Component<ToolPanelProps> {
     return (
       <aside className="tool-panel" aria-label="Instrume  nts">
         <div className="tool-panel-list">
-          {instruments.map((instrument, index) => {
+          {instruments.map((instrument) => {
             return (
               <div key={instrument.id} className="tool-panel-item">
                 <ToolButton

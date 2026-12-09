@@ -4,11 +4,10 @@ import { ReactNode } from "react"
 export type InstrumentId =
   | "brush"
   | "eraser"
-  | "selection"
-  | "bucket"
   | "shape"
   | "pipette"
-  | "palette";
+  | "palette"
+  | "save";
 
 export type InstrumentGroup = "tool" | "color";
 

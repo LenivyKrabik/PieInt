@@ -1,6 +1,6 @@
 import { Point } from "../../canvas/Layer.tsx";
 import { Instrument, InstrumentContext } from "../Instrument.tsx";
-import { ReactNode, createRef, RefObject, ChangeEventHandler, ChangeEvent } from "react";
+import { ReactNode } from "react";
 import { EraserToolPanel } from "./EraserToolPanel.tsx";
 
 export class EraserTool extends Instrument {
