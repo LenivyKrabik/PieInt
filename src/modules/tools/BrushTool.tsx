@@ -1,11 +1,12 @@
 import { Point } from "../../canvas/Layer.tsx";
 import { Instrument, InstrumentContext } from "../Instrument.tsx";
-import { ReactNode, createRef, RefObject, ChangeEventHandler, ChangeEvent } from "react";
+import { ReactNode } from "react";
 import { BrushToolPanel } from "./BrushToolPanel.tsx";
 
 export class BrushTool extends Instrument {
   private isDrawing = false;
-  private lastPoint: Point | null = null;
+  private points: Point[] = [];
+  private baseSnapshot: ImageData | null = null;
   private brushSize: number = 5;
   private brushOpacity: number = 100;
 
@@ -15,26 +16,26 @@ export class BrushTool extends Instrument {
 
   public override onPointerDown(point: Point, context: InstrumentContext): void {
     this.isDrawing = true;
-    this.lastPoint = point;
+    this.points = [point];
+    this.baseSnapshot = context.layer.getSnapshot();
 
     context.layer.drawPoint(point, {
       color: context.color,
       size: this.brushSize,
-      opacity: this.brushOpacity
+      opacity: this.brushOpacity / 100
     });
   }
 
   public override onPointerMove(point: Point, context: InstrumentContext): void {
-    if (!this.isDrawing || !this.lastPoint) {
-      return;
-    }
+    if (!this.isDrawing || !this.baseSnapshot) return;
 
-    context.layer.drawLine(this.lastPoint, point, {
+    this.points.push(point);
+    context.layer.loadSnapshot(this.baseSnapshot);
+    context.layer.drawStroke(this.points, {
       color: context.color,
       size: this.brushSize,
       opacity: this.brushOpacity / 100
     });
-    this.lastPoint = point;
   }
 
   private handleSizeChange = (val: number): void => {
@@ -56,12 +57,14 @@ export class BrushTool extends Instrument {
     this.reset();
   }
 
-  public override onPointerCancel(_context: InstrumentContext): void {
+  public override onPointerCancel(context: InstrumentContext): void {
+    if (this.baseSnapshot) context.layer.loadSnapshot(this.baseSnapshot);
     this.reset();
   }
 
   private reset(): void {
     this.isDrawing = false;
-    this.lastPoint = null;
+    this.points = [];
+    this.baseSnapshot = null;
   }
 }

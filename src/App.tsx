@@ -3,84 +3,116 @@ import { CanvasStage } from "./components/CanvasStage.tsx";
 import { LoadPictureOverlay } from "./components/LoadPictureOverlay.tsx";
 import { ToolDetailsPanel } from "./components/ToolDetailsPanel.tsx";
 import { ToolPanel } from "./components/ToolPanel.tsx";
-import { Instrument, InstrumentId } from "./modules/Instrument.ts";
+import { Instrument, InstrumentId } from "./modules/Instrument.tsx";
 import { InstrumentCatalog } from "./modules/InstrumentCatalog.ts";
 import { PictureFileManager } from "./modules/PictureFileManager.ts";
+import { ColorPaletteTool } from "./modules/tools/ColorPaletteTool.tsx";
+import { PipetteTool } from "./modules/tools/Pipette.ts"
+import { ColorInstrument } from "./modules/ColorInstrument.ts";
 import "./styles/App.css";
 
 interface AppState {
-  activeInstrumentId: InstrumentId;
-  isDetailsPanelOpen: boolean;
-  isLoadOverlayOpen: boolean;
+    activeInstrumentId: InstrumentId;
+    activeColor: string;
+    isDetailsPanelOpen: boolean;
+    isLoadOverlayOpen: boolean;
 }
 
 export class App extends Component<Record<string, never>, AppState> {
-  private readonly instruments: ReadonlyArray<Instrument> = InstrumentCatalog.getAll();
-  private readonly fileManager: PictureFileManager = new PictureFileManager();
-  private readonly canvasRef: RefObject<CanvasStage | null> = createRef();
+    private readonly instruments: ReadonlyArray<Instrument> = InstrumentCatalog.getAll();
+    private readonly fileManager: PictureFileManager = new PictureFileManager();
+    private readonly canvasRef: RefObject<CanvasStage | null> = createRef();
 
-  constructor(props: Record<string, never>) {
-    super(props);
-    this.state = {
-      activeInstrumentId: this.instruments[0].id,
-      isDetailsPanelOpen: false,
-      isLoadOverlayOpen: true,
-    };
-  }
+    private paletteTool: ColorInstrument | undefined;
+    private pipetteTool: ColorInstrument | undefined;
+    private colorInstruments: ReadonlyArray<ColorInstrument> = InstrumentCatalog.getColorInstruments();
 
-  private handleSelectInstrument = (instrumentId: InstrumentId): void => {
-    const selectedInstrument = InstrumentCatalog.findById(instrumentId);
-    if (!selectedInstrument) {
-      return;
-    }
+    private readonly DEFAULT_COLOR = "#000000";
 
-    this.setState((prevState) => {
-      if (!selectedInstrument.hasDetailsPanel) {
-        return {
-          activeInstrumentId: selectedInstrument.id,
-          isDetailsPanelOpen: false,
+    constructor(props: Record<string, never>) {
+        super(props);
+        for (let instrument of this.colorInstruments) {
+            instrument.onColorChange = this.handleColorChange;
+        }
+
+        this.state = {
+            activeInstrumentId: this.instruments[0].id,
+            activeColor: this.DEFAULT_COLOR,
+            isDetailsPanelOpen: false,
+            isLoadOverlayOpen: true,
         };
-      }
-
-      const isSameInstrument = prevState.activeInstrumentId === selectedInstrument.id;
-      return {
-        activeInstrumentId: selectedInstrument.id,
-        isDetailsPanelOpen: isSameInstrument ? !prevState.isDetailsPanelOpen : true,
-      };
-    });
-  };
-
-  private handleLoadPicture = async (): Promise<void> => {
-    try {
-      const image = await this.fileManager.load();
-      if (!image) return;
-
-      this.canvasRef.current?.putImage(image);
-      image.close();
-      this.setState({ isLoadOverlayOpen: false });
-    } catch (error) {
-      console.error("Failed to load picture:", error);
     }
-  };
 
-  public render(): ReactNode {
-    const activeInstrument = InstrumentCatalog.findById(this.state.activeInstrumentId);
+    private handleColorChange = (activeColor: string, source: ColorInstrument): void => {
+        this.setState({ activeColor });
 
-    return (
-      <div className="workspace">
-        <div className="tool-dock">
-          <ToolPanel
-            instruments={this.instruments}
-            activeInstrumentId={this.state.activeInstrumentId}
-            onSelectInstrument={this.handleSelectInstrument}
-          />
-          {this.state.isDetailsPanelOpen &&
-            <ToolDetailsPanel instrument={activeInstrument} />
-          }
-        </div>
-        <CanvasStage ref={this.canvasRef} activeInstrument={activeInstrument} />
-        {this.state.isLoadOverlayOpen &&<LoadPictureOverlay onLoadClick={this.handleLoadPicture} />}
-      </div>
-    );
-  }
+        const match = activeColor.match(/\d+/g);
+
+        if (!match || match.length < 3) return;
+        const [r, g, b] = match.map(Number);
+
+        for (let instrument of this.colorInstruments) {
+            if (!(instrument == source)) instrument.handleColorChange(r, g, b);
+        }
+    };
+
+    private handleSelectInstrument = (instrumentId: InstrumentId): void => {
+        const selectedInstrument = InstrumentCatalog.findById(instrumentId);
+        if (!selectedInstrument) {
+            return;
+        }
+
+        this.setState((prevState) => {
+            if (!selectedInstrument.hasDetailsPanel) {
+                return {
+                    activeInstrumentId: selectedInstrument.id,
+                    isDetailsPanelOpen: false,
+                };
+            }
+
+            const isSameInstrument = prevState.activeInstrumentId === selectedInstrument.id;
+            return {
+                activeInstrumentId: selectedInstrument.id,
+                isDetailsPanelOpen: isSameInstrument ? !prevState.isDetailsPanelOpen : true,
+            };
+        });
+    };
+
+    private handleLoadPicture = async (): Promise<void> => {
+        try {
+            const image = await this.fileManager.load();
+            if (!image) return;
+
+            this.canvasRef.current?.putImage(image);
+            image.close();
+            this.setState({ isLoadOverlayOpen: false });
+        } catch (error) {
+            console.error("Failed to load picture:", error);
+        }
+    };
+
+    public render(): ReactNode {
+        const activeInstrument = InstrumentCatalog.findById(this.state.activeInstrumentId);
+
+        return (
+            <div className="workspace">
+                <div className="tool-dock">
+                    <ToolPanel
+                        instruments={this.instruments}
+                        activeInstrumentId={this.state.activeInstrumentId}
+                        onSelectInstrument={this.handleSelectInstrument}
+                    />
+                    {this.state.isDetailsPanelOpen &&
+                        <ToolDetailsPanel instrument={activeInstrument} />
+                    }
+                </div>
+                <CanvasStage
+                    ref={this.canvasRef}
+                    activeInstrument={activeInstrument}
+                    activeColor={this.state.activeColor}
+                />
+                {this.state.isLoadOverlayOpen && <LoadPictureOverlay onLoadClick={this.handleLoadPicture} />}
+            </div>
+        );
+    }
 }

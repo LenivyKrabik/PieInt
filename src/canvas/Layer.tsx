@@ -114,9 +114,7 @@ export class Layer extends Component<LayerProps> {
 
   /** Draws a single circular dot at the given point. */
   public drawPoint(point: Point, style: StrokeStyle): void {
-    if (style.size <= 0) {
-      return;
-    }
+    if (style.size <= 0) return;
 
     this.withSavedState((ctx) => {
       this.applyOpacity(ctx, style.opacity);
@@ -129,9 +127,7 @@ export class Layer extends Component<LayerProps> {
 
   /** Draws a smooth line segment between two points. */
   public drawLine(from: Point, to: Point, style: StrokeStyle): void {
-    if (style.size <= 0) {
-      return;
-    }
+    if (style.size <= 0) return;
 
     this.withSavedState((ctx) => {
       this.applyOpacity(ctx, style.opacity);
@@ -146,27 +142,51 @@ export class Layer extends Component<LayerProps> {
     });
   }
 
-  /** Erases a circular area to transparency at the given point. */
-  public erasePoint(point: Point, size: number): void {
-    if (size <= 0) {
+  /** Draws a continuous multi-point stroke in a single pass so opacity does not stack on itself. */
+  public drawStroke(points: ReadonlyArray<Point>, style: StrokeStyle): void {
+    if (points.length === 0 || style.size <= 0) return;
+
+    if (points.length === 1) {
+      this.drawPoint(points[0], style);
       return;
     }
 
     this.withSavedState((ctx) => {
+      this.applyOpacity(ctx, style.opacity);
+      ctx.strokeStyle = style.color;
+      ctx.lineWidth = style.size;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      ctx.stroke();
+    });
+  }
+
+  /** Erases a circular area to transparency at the given point. */
+  public erasePoint(point: Point, style: StrokeStyle): void {
+    this.withSavedState((ctx) => {
       ctx.globalCompositeOperation = "destination-out";
-      this.drawPoint(point, { color: "#000000", size });
+      this.drawPoint(point, style);
     });
   }
 
   /** Erases along a line segment to transparency. */
-  public eraseLine(from: Point, to: Point, size: number): void {
-    if (size <= 0) {
-      return;
-    }
-
+  public eraseLine(from: Point, to: Point, style: StrokeStyle): void {
     this.withSavedState((ctx) => {
       ctx.globalCompositeOperation = "destination-out";
-      this.drawLine(from, to, { color: "#000000", size });
+      this.drawLine(from, to, style);
+    });
+  }
+
+  /** Erases a continuous multi-point stroke in a single pass so opacity does not stack on itself. */
+  public eraseStroke(points: ReadonlyArray<Point>, style: StrokeStyle): void {
+    this.withSavedState((ctx) => {
+      ctx.globalCompositeOperation = "destination-out";
+      this.drawStroke(points, style)
     });
   }
 
