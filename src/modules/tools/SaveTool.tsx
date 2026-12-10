@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Instrument } from "../Instrument.tsx";
+import { Instrument, type Point, type InstrumentContext } from "../Instrument.tsx";
 import { SaveToolPanel } from "./SaveToolPanel.tsx";
 
 export class SaveTool extends Instrument {
@@ -16,5 +16,13 @@ export class SaveTool extends Instrument {
     public override renderSidePanel = (): ReactNode => {
         return <SaveToolPanel onSave={this.handleSave} />;
     };
+
+    public override onPointerDown(_point: Point, _context: InstrumentContext): void { };
+
+    public override onPointerMove(_point: Point, _context: InstrumentContext): void { };
+
+    public override onPointerUp(_point: Point, _context: InstrumentContext): void { };
+
+    public override onPointerCancel(_context: InstrumentContext): void { };
 }
 

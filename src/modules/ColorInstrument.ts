@@ -1,7 +1,7 @@
-import { Instrument, type InstrumentConfig, type InstrumentId, type InstrumentContext } from "./Instrument.tsx";
-export { Instrument, type InstrumentConfig, type InstrumentId, type InstrumentContext };
+import { Instrument, type InstrumentConfig, type InstrumentId, type InstrumentContext, type Point } from "./Instrument.tsx";
+export { Instrument, type InstrumentConfig, type InstrumentId, type InstrumentContext, type Point };
 
-export class ColorInstrument extends Instrument {
+export abstract class ColorInstrument extends Instrument {
     protected r: number = 0;
     protected g: number = 0;
     protected b: number = 0;

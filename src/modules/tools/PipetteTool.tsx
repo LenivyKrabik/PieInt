@@ -36,5 +36,9 @@ export class PipetteTool extends ColorInstrument {
     public override onPointerUp(_point: Point, _context: InstrumentContext): void {
         this.isActive = false;
     }
+
+    public override onPointerCancel(_context: InstrumentContext): void {
+        this.isActive = false;
+    };
 }
 

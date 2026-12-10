@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { ColorPaletteToolPanel } from "./ColorPaletteToolPanel.tsx";
-import { ColorInstrument, Instrument, type InstrumentConfig, type InstrumentId } from "../ColorInstrument.ts";
+import { ColorInstrument, Instrument, type InstrumentConfig, type InstrumentId, type InstrumentContext, type Point } from "../ColorInstrument.ts";
 export { ColorInstrument, Instrument, type InstrumentConfig, type InstrumentId };
 
 export class ColorPaletteTool extends ColorInstrument {
@@ -25,5 +25,14 @@ export class ColorPaletteTool extends ColorInstrument {
             />
         );
     };
+
+    public override onPointerDown(_point: Point, _context: InstrumentContext): void { };
+
+    public override onPointerMove(_point: Point, _context: InstrumentContext): void { };
+
+    public override onPointerUp(_point: Point, _context: InstrumentContext): void { };
+
+    public override onPointerCancel(_context: InstrumentContext): void { };
+
 }
 

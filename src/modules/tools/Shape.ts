@@ -1,9 +1,5 @@
-import { Layer } from "../../canvas/Layer.tsx"
-
-export interface Point {
-    x: number;
-    y: number;
-}
+import { Layer, type Point } from "../../canvas/Layer.tsx"
+export { type Point };
 
 interface ShapeContext {
     color: string;
