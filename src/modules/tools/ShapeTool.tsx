@@ -1,8 +1,6 @@
 import { ReactNode } from "react";
-import { Point } from "../../canvas/Layer.tsx";
 import { Instrument, InstrumentContext } from "../Instrument.tsx";
-import { EllipseShape, LineShape, RectangleShape, Shape } from "./Shape.ts";
-import { ShapeToolPanel } from "./ShapeToolPanel.tsx";
+import { EllipseShape, LineShape, RectangleShape, Shape, Point, ShapeToolPanel, } from "./ShapeToolPanel.tsx";
 
 export class ShapeTool extends Instrument {
     private static readonly SHAPES: ReadonlyArray<Shape> = [

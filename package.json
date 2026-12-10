@@ -1,34 +1,50 @@
 {
-  "name": "pieint",
-  "version": "1.0.0",
-  "description": "Web based paint clone",
-  "homepage": "https://github.com/LenivyKrabik/PieInt#readme",
-  "bugs": {
-    "url": "https://github.com/LenivyKrabik/PieInt/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/LenivyKrabik/PieInt.git"
-  },
-  "license": "MIT",
-  "author": "Lenivy_krabik",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.0"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  }
+    "name": "pieint",
+    "version": "1.0.0",
+    "description": "Web based paint clone",
+    "homepage": "https://github.com/LenivyKrabik/PieInt#readme",
+    "bugs": {
+        "url": "https://github.com/LenivyKrabik/PieInt/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/LenivyKrabik/PieInt.git"
+    },
+    "license": "MIT",
+    "author": "Lenivy_krabik",
+    "type": "module",
+    "main": "electron/main.js",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc && vite build",
+        "build:exe": "npm run build && electron-builder --win",
+        "preview": "vite preview"
+    },
+    "build": {
+        "appId": "com.pieint.app",
+        "files": [
+            "dist/**/*",
+            "electron/**/*"
+        ],
+        "directories": {
+            "output": "pc-app-dist"
+        },
+        "win": {
+            "target": "portable"
+        }
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.0",
+        "electron": "^45.7.0",
+        "electron-builder": "^26.18.0",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.0"
+    },
+    "dependencies": {
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1"
+    }
 }

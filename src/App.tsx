@@ -3,11 +3,9 @@ import { CanvasStage } from "./components/CanvasStage.tsx";
 import { LoadPictureOverlay } from "./components/LoadPictureOverlay.tsx";
 import { ToolDetailsPanel } from "./components/ToolDetailsPanel.tsx";
 import { ToolPanel } from "./components/ToolPanel.tsx";
-import { Instrument, InstrumentId } from "./modules/Instrument.tsx";
-import { InstrumentCatalog } from "./modules/InstrumentCatalog.ts";
+import { InstrumentCatalog, ColorInstrument, Instrument, InstrumentId } from "./modules/InstrumentCatalog.ts";
 import { PictureFileManager } from "./modules/PictureFileManager.ts";
 import { SaveTool } from "./modules/tools/SaveTool.tsx";
-import { ColorInstrument } from "./modules/ColorInstrument.ts";
 import "./styles/App.css";
 
 interface AppState {

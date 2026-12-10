@@ -1,5 +1,6 @@
 import { Component, ReactNode, ChangeEvent } from "react";
-import { Shape } from "./Shape.ts";
+import { EllipseShape, LineShape, RectangleShape, Shape, type Point } from "./Shape.ts";
+export { EllipseShape, LineShape, RectangleShape, Shape, type Point };
 
 export interface ShapeToolPanelProps {
     shapes: ReadonlyArray<Shape>;

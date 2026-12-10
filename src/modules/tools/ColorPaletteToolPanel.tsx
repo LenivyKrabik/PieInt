@@ -45,7 +45,7 @@ export class ColorPaletteToolPanel extends Component<ColorPaletteToolPanelProps,
         s = s / 100;
         v = v / 100;
 
-        let f = (n, k = (n + h / 60) % 6) => v - v * s * Math.max(Math.min(k, 4 - k, 1), 0);
+        let f = (n: number, k = (n + h / 60) % 6) => v - v * s * Math.max(Math.min(k, 4 - k, 1), 0);
         return { r: f(5) * 255, g: f(3) * 255, b: f(1) * 255 };
     }
 

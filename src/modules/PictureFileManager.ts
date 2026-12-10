@@ -92,14 +92,12 @@ export class PictureFileManager {
         const view = new DataView(buffer);
         const bytes = new Uint8Array(buffer);
 
-        // BMP File Header (14 bytes)
         view.setUint8(0, PictureFileManager.BMP_SIGNATURE_B);
         view.setUint8(1, PictureFileManager.BMP_SIGNATURE_M);
         view.setUint32(2, fileSize, true);
         view.setUint32(6, 0, true);
         view.setUint32(10, PictureFileManager.TOTAL_HEADER_SIZE, true);
 
-        // BITMAPINFOHEADER (40 bytes)
         view.setUint32(14, PictureFileManager.DIB_HEADER_SIZE, true);
         view.setInt32(18, width, true);
         view.setInt32(22, height, true);
@@ -112,7 +110,6 @@ export class PictureFileManager {
         view.setUint32(46, 0, true);
         view.setUint32(50, 0, true);
 
-        // Pixel data (bottom-up, BGR order, 4-byte row padding)
         for (let row = 0; row < height; row++) {
             const srcY = height - 1 - row;
             const srcRowOffset = srcY * width * 4;
@@ -128,7 +125,6 @@ export class PictureFileManager {
                     bytes[destPixel + 1] = data[srcPixel + 1];
                     bytes[destPixel + 2] = data[srcPixel];
                 } else {
-                    // Composite transparent pixels onto white background since 24-bit BMP has no alpha
                     const alphaFactor = alpha / 255;
                     const inverseAlpha = 1 - alphaFactor;
                     bytes[destPixel] = Math.round(data[srcPixel + 2] * alphaFactor + 255 * inverseAlpha);

@@ -1,11 +1,11 @@
-import { Instrument, InstrumentId } from "./Instrument.tsx";
-import { ColorInstrument } from "./ColorInstrument.ts";
 import { BrushTool } from "./tools/BrushTool.tsx";
-import { ColorPaletteTool } from "./tools/ColorPaletteTool.tsx";
+import { ColorPaletteTool, Instrument, ColorInstrument, type InstrumentId } from "./tools/ColorPaletteTool.tsx";
 import { EraserTool } from "./tools/EraserTool.tsx";
-import { PipetteTool } from "./tools/Pipette.tsx";
+import { PipetteTool } from "./tools/PipetteTool.tsx";
 import { SaveTool } from "./tools/SaveTool.tsx";
 import { ShapeTool } from "./tools/ShapeTool.tsx";
+
+export { ColorInstrument, Instrument, type InstrumentId };
 
 export class InstrumentCatalog {
     private static readonly COLOR_INSTRUMENTS: ReadonlyArray<ColorInstrument> = [

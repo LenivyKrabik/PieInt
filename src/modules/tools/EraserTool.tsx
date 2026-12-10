@@ -1,7 +1,11 @@
-import { Point } from "../../canvas/Layer.tsx";
 import { Instrument, InstrumentContext } from "../Instrument.tsx";
 import { ReactNode } from "react";
 import { EraserToolPanel } from "./EraserToolPanel.tsx";
+
+export interface Point {
+    x: number;
+    y: number;
+}
 
 export class EraserTool extends Instrument {
     private isDrawing = false;

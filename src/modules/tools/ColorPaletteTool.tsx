@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { ColorPaletteToolPanel } from "./ColorPaletteToolPanel.tsx";
-import { ColorInstrument } from "../ColorInstrument.ts";
+import { ColorInstrument, Instrument, type InstrumentConfig, type InstrumentId } from "../ColorInstrument.ts";
+export { ColorInstrument, Instrument, type InstrumentConfig, type InstrumentId };
 
 export class ColorPaletteTool extends ColorInstrument {
     constructor() {
