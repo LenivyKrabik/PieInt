@@ -10,7 +10,7 @@ function createWindow() {
         height: 1080,
     });
 
-    win.loadFile(path.join(__dirname, "../dist/index.html"));
+    win.loadFile(path.join(__dirname, "../web-dist/index.html"));
 }
 
 app.whenReady().then(createWindow);

@@ -23,7 +23,7 @@
     "build": {
         "appId": "com.pieint.app",
         "files": [
-            "dist/**/*",
+            "web-dist/**/*",
             "electron/**/*"
         ],
         "directories": {
